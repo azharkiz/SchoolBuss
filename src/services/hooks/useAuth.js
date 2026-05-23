@@ -14,8 +14,8 @@ export const useAuth = () => {
   // Logout function
   const logout = async () => {
     try {
-      await AsyncStorage.multiRemove(["user", "loginTimestamp"]);
-      queryClient.removeQueries({ queryKey: ["userProfile", "userLogin"] });
+      await AsyncStorage.multiRemove(["user", "loginTimestamp","busNumber"]);
+      queryClient.removeQueries({ queryKey: ["userProfile", "userLogin",] });
       setIsLoggedIn(false);
     } catch (err) {
       console.error("Logout failed:", err);
@@ -27,9 +27,11 @@ export const useAuth = () => {
     mutationFn: async ({ username, password }) => {
       const response = await api.post("/login", { username, password });
       const userData = response.data;
+      const busNumber = userData[0]?.BusNo;
 
       await AsyncStorage.setItem("loginTimestamp", Date.now().toString());
       await AsyncStorage.setItem("user", JSON.stringify(userData));
+      await AsyncStorage.setItem("busNumber", JSON.stringify(busNumber));
       try {
         await AsyncStorage.setItem("appVersion", "1.0.0"); // ✅ Save version
       } catch (e) {

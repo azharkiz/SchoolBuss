@@ -3,7 +3,6 @@ import {
   Linking,
   PermissionsAndroid,
   Platform,
-  SafeAreaView,
   StyleSheet,
   View,
   Modal,
@@ -11,11 +10,12 @@ import {
   TouchableOpacity,
   AppState,
 } from "react-native";
-import {
-  Camera,
-  useCameraDevice,
-  useCodeScanner,
-} from "react-native-vision-camera";
+// import {
+//   Camera,
+//   useCameraDevice,
+//   useCodeScanner,
+// } from "react-native-vision-camera";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { useScreenContext } from "../../services/Context/ScreenContext";
 import Loader from "../Loader";
 import { Colors } from "../../thems/Colors";
@@ -34,29 +34,29 @@ const Home = ({ QrCodeData, isScanningApi, isModalVisibleAPi, scannerResponse, s
   const [scanResult, setScanResult] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [scanresponseTitle, setScanresponseTitle] = useState(null);
-  const device = useCameraDevice(SwitchCameraValue);
+  // const device = useCameraDevice(SwitchCameraValue);
   const screenStyles = styles(scanResult, scannerMode);
 
   const getPermission = async () => {
-    const cameraPermission = await Camera.requestCameraPermission();
-    if (cameraPermission === "denied") await Linking.openSettings();
+    // const cameraPermission = await Camera.requestCameraPermission();
+    // if (cameraPermission === "denied") await Linking.openSettings();
     if (Platform.OS === "ios") {
-      const photoLibraryPermission = await Camera.requestPhotoLibraryPermission();
-      if (photoLibraryPermission === "denied") await Linking.openSettings();
+      // const photoLibraryPermission = await Camera.requestPhotoLibraryPermission();
+      // if (photoLibraryPermission === "denied") await Linking.openSettings();
     } else {
       try {
-        const granted = await PermissionsAndroid.request(
-          PermissionsAndroid.PERMISSIONS.READ_EXTERNAL_STORAGE,
-          {
-            title: "Storage Permission",
-            message: "App needs access to storage to save photos",
-            buttonNeutral: "Ask Me Later",
-            buttonNegative: "Cancel",
-            buttonPositive: "OK",
-          }
-        );
-        if (granted !== PermissionsAndroid.RESULTS.GRANTED) {
-        }
+        // const granted = await PermissionsAndroid.request(
+        //   PermissionsAndroid.PERMISSIONS.READ_EXTERNAL_STORAGE,
+        //   {
+        //     title: "Storage Permission",
+        //     message: "App needs access to storage to save photos",
+        //     buttonNeutral: "Ask Me Later",
+        //     buttonNegative: "Cancel",
+        //     buttonPositive: "OK",
+        //   }
+        // );
+        // if (granted !== PermissionsAndroid.RESULTS.GRANTED) {
+        // }
       } catch (err) {
         console.error(err);
       }
@@ -92,29 +92,29 @@ const Home = ({ QrCodeData, isScanningApi, isModalVisibleAPi, scannerResponse, s
     }
   }, [scannerResponse]);
 
-  const codeScanner = useCodeScanner({
-    codeTypes: ["qr", "ean-13"],
-    onCodeScanned: (codes) => {
-      if (isScanning) {
-        QrCodeData(codes);
-        setIsScanning(false);
-        setIsModalVisible(true);
-      }
-    },
-  });
+  // const codeScanner = useCodeScanner({
+  //   codeTypes: ["qr", "ean-13"],
+  //   onCodeScanned: (codes) => {
+  //     if (isScanning) {
+  //       QrCodeData(codes);
+  //       setIsScanning(false);
+  //       setIsModalVisible(true);
+  //     }
+  //   },
+  // });
 
-  if (!device) return <View style={screenStyles.loadContainer} />;
+  // if (!device) return <View style={screenStyles.loadContainer} />;
 
   return (
     <SafeAreaView style={screenStyles.container}>
-      <Camera
+      {/* <Camera
         ref={camera}
         style={StyleSheet.absoluteFill}
         device={device}
         isActive={cameraActive}
         photo={true}
         codeScanner={codeScanner}
-      />
+      /> */}
 
       <View style={screenStyles.overlay}><View style={screenStyles.scannerBox} /></View>
 

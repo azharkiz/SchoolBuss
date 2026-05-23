@@ -15,9 +15,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "13B07F861A680F5B00A75B9A"
-               BuildableName = "SchoolBuss.app"
-               BlueprintName = "SchoolBuss"
-               ReferencedContainer = "container:SchoolBuss.xcodeproj">
+               BuildableName = "Schoolbuss.app"
+               BlueprintName = "Schoolbuss"
+               ReferencedContainer = "container:Schoolbuss.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -33,9 +33,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "00E356ED1AD99517003FC87E"
-               BuildableName = "SchoolBussTests.xctest"
-               BlueprintName = "SchoolBussTests"
-               ReferencedContainer = "container:SchoolBuss.xcodeproj">
+               BuildableName = "SchoolbussTests.xctest"
+               BlueprintName = "SchoolbussTests"
+               ReferencedContainer = "container:Schoolbuss.xcodeproj">
             </BuildableReference>
          </TestableReference>
       </Testables>
@@ -55,9 +55,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "13B07F861A680F5B00A75B9A"
-            BuildableName = "SchoolBuss.app"
-            BlueprintName = "SchoolBuss"
-            ReferencedContainer = "container:SchoolBuss.xcodeproj">
+            BuildableName = "Schoolbuss.app"
+            BlueprintName = "Schoolbuss"
+            ReferencedContainer = "container:Schoolbuss.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -72,9 +72,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "13B07F861A680F5B00A75B9A"
-            BuildableName = "SchoolBuss.app"
-            BlueprintName = "SchoolBuss"
-            ReferencedContainer = "container:SchoolBuss.xcodeproj">
+            BuildableName = "Schoolbuss.app"
+            BlueprintName = "Schoolbuss"
+            ReferencedContainer = "container:Schoolbuss.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

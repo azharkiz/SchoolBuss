@@ -20,13 +20,15 @@ export const useBusNumbers = () => {
 
    const changeBusMutation = useMutation({
     mutationFn: async ({ username, BusNo }) => {
-      const response = await api.post("/scan/changebusno", {
+      const response = await api.post("/scan/changebusno2", {
         username,
         BusNo,
       });
+      await AsyncStorage.setItem("busNumber", JSON.stringify(response.data[0]?.BusNo));
       return response.data;
     },
     onSuccess: (user) => {
+      AsyncStorage.setItem("user", JSON.stringify(user));
       queryClient.setQueryData(["userProfile"], { user });
       queryClient.invalidateQueries({ queryKey: ["userProfile"] });
     },

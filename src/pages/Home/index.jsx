@@ -1,9 +1,8 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import {
   Linking,
   ActivityIndicator,
   Platform,
-  SafeAreaView,
   StyleSheet,
   TouchableOpacity,
   View,
@@ -11,6 +10,8 @@ import {
   AppState,
   Alert,
 } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { useFocusEffect } from "@react-navigation/native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import DeviceInfo from 'react-native-device-info';
 import { useScanner } from "../../services/hooks/useScanner";
@@ -26,7 +27,7 @@ const Home = () => {
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [scannerResponse, setScannerResponse] = useState([]);
   const [mode, setMode] = useState("scanner"); // 'scanner' or 'passExpiry'
-const { userInfo } = useAuth();
+const { userInfo, logout } = useAuth();
   const { scanQR, passValidity, isLoading, error } = useScanner();
 const EXPIRATION_HOURS = 18;
 
@@ -84,19 +85,34 @@ const checkAppVersion = async () => {
       subscription.remove();
     };
   }, []);
-  useEffect(() => {
-    const fetchUserData = async () => {
-      try {
-        const userDataString = await AsyncStorage.getItem("user");
-        const userData = userDataString ? JSON.parse(userDataString) : null;
-        setUsername(userData[0]?.username);
-        setCurrentBusNumber(userData[0]?.BusNo);
-      } catch (error) {
-        console.error("Failed to load user data:", error);
-      }
-    };
+const fetchUserData = async () => {
+  try {
+    const [userDataString, busNumberString] = await Promise.all([
+      AsyncStorage.getItem("user"),
+      AsyncStorage.getItem("busNumber"),
+    ]);
+
+    const userData = userDataString
+      ? JSON.parse(userDataString)
+      : null;
+
+    const currentBusNumber = busNumberString
+      ? JSON.parse(busNumberString)
+      : null;
+
+    setUsername(userData?.[0]?.username || "");
+    setCurrentBusNumber(currentBusNumber || null)
+
+  } catch (error) {
+    console.error("Failed to load user data:", error);
+  }
+};
+
+useFocusEffect(
+  useCallback(() => {
     fetchUserData();
-  }, []);
+  }, [])
+);
 
 
 
@@ -150,7 +166,7 @@ const checkAppVersion = async () => {
       [
         {
           text: 'Cancel',
-          onPress: () => console.log('User canceled'),
+          onPress: () => console.log('User canceled', currentBusNumber),
           style: 'cancel',
         },
         {

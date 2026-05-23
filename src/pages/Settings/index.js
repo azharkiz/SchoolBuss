@@ -8,6 +8,7 @@ import {
   Alert,
   Platform
 } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import DeviceInfo from 'react-native-device-info';
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import MaterialIcons from "react-native-vector-icons/MaterialIcons";
@@ -68,7 +69,7 @@ const Settings = () => {
         {
           text: "Cancel",
           onPress: () => {
-            // 🛑 Restore previous selection
+            //Restore previous selection
             setSelectedBus(previousBus);
           },
           style: "cancel",
@@ -103,7 +104,7 @@ const Settings = () => {
   };
 
   return (
-    <View style={[screenStyles.container]}>
+    <SafeAreaView style={[screenStyles.container]}>
       <View style={screenStyles.section}>
         <Text style={screenStyles.sectionHeading}>User Information</Text>
 
@@ -135,7 +136,7 @@ const Settings = () => {
           <Text style={screenStyles.buttonText}>Logout</Text>
         </TouchableOpacity>
       </View>
-    </View>
+    </SafeAreaView>
   );
 };
 

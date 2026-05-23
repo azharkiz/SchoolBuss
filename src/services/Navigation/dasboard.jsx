@@ -1,6 +1,7 @@
 
 import React, {useEffect, useState} from "react";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { TouchableOpacity, StyleSheet, Platform, View } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import Icon from "react-native-vector-icons/MaterialCommunityIcons";
@@ -16,15 +17,31 @@ import { Colors } from "../../thems/Colors";
 const Tab = createBottomTabNavigator();
 
 const DashStack = () => {
-
+ const insets = useSafeAreaInsets();
   return (
     <Tab.Navigator
       screenOptions={{
         tabBarShowLabel: true,
         headerShown: false,
         keyboardHidesTabBar: true,
-        tabBarStyle: [
-          styles.tabBarStyle,
+        tabBarStyle: [{
+          position: "absolute",
+          left: 0,
+          right: 0,
+          bottom: 0,
+
+          height: 60 + insets.bottom,
+
+          paddingBottom: insets.bottom,
+          paddingTop: 5,
+
+          backgroundColor: Colors.name.white,
+
+          borderTopWidth: 1,
+          borderTopColor: "#E5E5E5",
+
+          elevation: 8,
+        },
           { backgroundColor: Colors.name.white,
           },
         ],
@@ -61,10 +78,24 @@ export default DashStack;
 
 // Styles
 const styles = StyleSheet.create({
-  tabBarStyle: {
-    color: Colors.name.darkBlue,
-    backgroundColor: 'red',
-  },
+ tabBarStyle: {
+  position: "absolute",
+  bottom: 0,
+  left: 0,
+  right: 0,
+
+  height: Platform.OS === "android" ? 70 : 85,
+
+  paddingBottom: Platform.OS === "android" ? 10 : 25,
+  paddingTop: 8,
+
+  backgroundColor: Colors.name.white,
+
+  borderTopWidth: 1,
+  borderTopColor: "#E5E5E5",
+
+  elevation: 10,
+},
   container: {
     position: "absolute",
     bottom: 15,

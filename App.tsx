@@ -1,7 +1,14 @@
+/**
+ * Sample React Native App
+ * https://github.com/facebook/react-native
+ *
+ * @format
+ */
 import React from "react";
+import { Text } from "react-native";
 import 'react-native-gesture-handler';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
-import { SafeAreaView } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { enableScreens } from 'react-native-screens';
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -13,14 +20,12 @@ const queryClient = new QueryClient();
 const App = () => {
   enableScreens(false);
   return (
-     <GestureHandlerRootView style={{ flex: 1, backgroundColor: Colors.name.white }}>
-    <SafeAreaView style={{ flex: 1 }}>
+     <GestureHandlerRootView>
         <QueryClientProvider client={queryClient}>
           <ScreenContextProvider>
             <Navigation />
           </ScreenContextProvider>
            </QueryClientProvider>
-    </SafeAreaView>
     </GestureHandlerRootView>
   );
 };
